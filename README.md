@@ -1,11 +1,13 @@
 ## RTW Script w/o Excel Requirement [TESTING]
-I've added a new rev utilizing the "ImportExcel" module, to avoid having to install Excel on the Analyst System. The only other change is not including empty CSV output in the final XLSX file rollup (used to include a blank worksheet for a blank CSV input): [rtw-script-rev2](https://github.com/secure-cake/rapid-endpoint-investigations/blob/main/rtw-script-rev2.ps1)
+I've added updated both the "Import-Excel" (no Excel installation required for script/output) and the "Excel.exe" required version, added a couple of common webshell file extensions, and filtered out Excel "illegal" characters for the "Import-Excel" version: 
+[rtw-script-import-excel-rev3](https://github.com/secure-cake/rapid-endpoint-investigations/blob/main/rtw-script-import-execl-rev3.ps1)
+[rtw-script-excel-exe-rev-1](https://github.com/secure-cake/rapid-endpoint-investigations/blob/main/rtw-script-excel-exe-rev-1)
 
 ### NOTE: 
-Rev2 requires "Install-Module ImportExcel" be run once on your Analyst System (commented out in the beginning of the script, with note). 
+"Import-Excel" version requires "Install-Module ImportExcel" be run once on your Analyst System. 
 
 ## RTW Script UPDATES
-I've re-worked (and renamed!) the script to update/improve a few things: [rtw-script-rev1](https://github.com/secure-cake/rapid-endpoint-investigations/blob/main/rtw-script-rev1.ps1)
+See "rtw-script-excel-exe-rev-1" above, with the only change being addition of a couple webshell file extensions to the "executable file list."
 - Reduces the necessity to review/update variables:
 - -  Now prompts for "case name" input
   -  Defaults to "15 days" prior to current date for EVTX triage processing/output

@@ -7,6 +7,7 @@ extensions, and filtered out Excel "illegal" characters for the "Import-Excel" v
 
 ### NOTE: 
 "Import-Excel" version requires "Install-Module ImportExcel" be run once on your Analyst System. 
+"Import-Excel" does not filter illegal Excel characters automatically, whereas Excel COM Add-In does. So I've added filtering, as above, for the "Import-Excel" version. 
 
 ## RTW Script UPDATES
 See "rtw-script-excel-exe-rev-1" above, with the only change being addition of a couple webshell file extensions to the "executable file list."

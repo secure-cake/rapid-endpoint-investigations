@@ -37,28 +37,28 @@ $triage_file_extensions = ".exe",".zip",".ps1",".js",".dll",".vbs",".cmd",".bat"
     #Performs Hayabusa Offline processing...rolled up into Excel
     Invoke-Kape -msource $triage_data_directory\$_\uploads\auto\C%3A -mdest $kape_destination_directory\$_ -Module hayabusa_OfflineEventLogs -mvars csv
     #Creates prioritized EVTX triage output, replaces EVTX triage analysis KAPE module, parsing EVTXeCMD output instead (faster/more efficient)
-    get-content $kape_destination_directory\$_'-evtx'\EventLogs\*EvtxECmd_Output.csv | ConvertFrom-Csv | Where-Object {($_.TimeCreated -gt $Startdate) -and ($_.EventID -in $includedevents)} | Export-Csv $kape_destination_directory\$_\EventLogs\$csvf -NoTypeInformation
+    get-content $kape_destination_directory\$_'-evtx'\EventLogs\*EvtxECmd_Output.csv | ConvertFrom-Csv | Where-Object {($_.TimeCreated -gt $Startdate) -and ($_.EventID -in $includedevents)} | Export-Csv $kape_destination_directory\$_\EventLogs\$csvf
     #Performs $MFT file listing analysis for C-D-E-F drives, output to mft-filelisting sub-directory...not rolled up into Excel. Edit "triage_file_extensions" variable above to customize output.   
     Invoke-Kape -msource $triage_data_directory\$_\uploads\ntfs\%5C%5C.%5CC%3A -mdest "$kape_destination_directory\$_-c-drive-mft-filelisting" -Module 'MFTECmd_$MFT_FileListing' -mvars csv
-    get-content "$kape_destination_directory\$_-c-drive-mft-filelisting\FileSystem\*FileListing.csv" | ConvertFrom-Csv | Where-Object {($_.Extension -in $triage_file_extensions)} | Export-Csv $kape_destination_directory\$_'-c-drive-mft_filelisting_executable_files.csv' -NoTypeInformation
+    get-content "$kape_destination_directory\$_-c-drive-mft-filelisting\FileSystem\*FileListing.csv" | ConvertFrom-Csv | Where-Object {($_.Extension -in $triage_file_extensions)} | Export-Csv $kape_destination_directory\$_'-c-drive-mft_filelisting_executable_files.csv'
     $d_drive_mft_path = "%5C%5C.%5CD%3A"
     if (Test-Path -path $d_drive_mft_path){
         Invoke-Kape -msource $triage_data_directory\$_\uploads\ntfs\%5C%5C.%5CD%3A -mdest "$kape_destination_directory\$_-d-drive-mft-filelisting" -Module 'MFTECmd_$MFT_FileListing' -mvars csv
-        get-content "$kape_destination_directory\$_-d-drive-mft-filelisting\FileSystem\*FileListing.csv" | ConvertFrom-Csv | Where-Object {($_.Extension -in $triage_file_extensions)} | Export-Csv $kape_destination_directory\$_'-d-drive-mft_filelisting_executable_files.csv' -NoTypeInformation
+        get-content "$kape_destination_directory\$_-d-drive-mft-filelisting\FileSystem\*FileListing.csv" | ConvertFrom-Csv | Where-Object {($_.Extension -in $triage_file_extensions)} | Export-Csv $kape_destination_directory\$_'-d-drive-mft_filelisting_executable_files.csv'
         }else {
         Write-Host " No D-Drive MFT found."    
         }
     $e_drive_mft_path = "%5C%5C.%5CE%3A"
       if (Test-Path -path $e_drive_mft_path){
         Invoke-Kape -msource $triage_data_directory\$_\uploads\ntfs\%5C%5C.%5CE%3A -mdest "$kape_destination_directory\$_-e-drive-mft-filelisting" -Module 'MFTECmd_$MFT_FileListing' -mvars csv
-        get-content "$kape_destination_directory\$_-e-drive-mft-filelisting\FileSystem\*FileListing.csv" | ConvertFrom-Csv | Where-Object {($_.Extension -in $triage_file_extensions)} | Export-Csv $kape_destination_directory\$_'-e-drive-mft_filelisting_executable_files.csv' -NoTypeInformation
+        get-content "$kape_destination_directory\$_-e-drive-mft-filelisting\FileSystem\*FileListing.csv" | ConvertFrom-Csv | Where-Object {($_.Extension -in $triage_file_extensions)} | Export-Csv $kape_destination_directory\$_'-e-drive-mft_filelisting_executable_files.csv'
         }else {
         Write-Host " No E-Drive MFT found."    
         }
     $f_drive_mft_path = "%5C%5C.%5CF%3A"
     if (Test-Path -path $f_drive_mft_path){
         Invoke-Kape -msource $triage_data_directory\$_\uploads\ntfs\%5C%5C.%5CF%3A -mdest "$kape_destination_directory\$_-f-drive-mft-filelisting" -Module 'MFTECmd_$MFT_FileListing' -mvars csv
-        get-content "$kape_destination_directory\$_-f-drive-mft-filelisting\FileSystem\*FileListing.csv" | ConvertFrom-Csv | Where-Object {($_.Extension -in $triage_file_extensions)} | Export-Csv $kape_destination_directory\$_'-e-drive-mft_filelisting_executable_files.csv' -NoTypeInformation
+        get-content "$kape_destination_directory\$_-f-drive-mft-filelisting\FileSystem\*FileListing.csv" | ConvertFrom-Csv | Where-Object {($_.Extension -in $triage_file_extensions)} | Export-Csv $kape_destination_directory\$_'-e-drive-mft_filelisting_executable_files.csv' 
         }else {
         Write-Host " No F-Drive MFT found."    
         }  
@@ -66,7 +66,7 @@ $triage_file_extensions = ".exe",".zip",".ps1",".js",".dll",".vbs",".cmd",".bat"
     $TimeColumn = @('Timecreated','Timestamp','KeyLastWriteTimestamp','Visit Time','Start Time','FileKeyLastWriteTimestamp','LastModified','LastWriteTime','TargetAccessed','LastModifiedTimeUTC')
     $CSVFiles = Get-ChildItem -Path $kape_destination_directory\$_ -Recurse -Exclude *MFTeCMD* -Include *.csv
     ForEach ($CSVFile in $CSVFiles) {
-    (Import-Csv -Path $CSVFile.FullName) | Sort-Object -Property $TimeColumn | Export-Csv -path $CSVFile.FullName -Force -NoTypeInformation
+    (Import-Csv -Path $CSVFile.FullName) | Sort-Object -Property $TimeColumn | Export-Csv -path $CSVFile.FullName -Force 
     }   
     
     #Combines all csv and xls files into a workbook per station...not including MFT or the full EVTX (just evtx-triage-output)

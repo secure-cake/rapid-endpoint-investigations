@@ -3,7 +3,7 @@ I've added updated both the "Import-Excel" (no Excel installation required for s
 extensions, and filtered out Excel "illegal" characters for the "Import-Excel" version: 
 
 [rtw-script-import-excel-rev3](https://github.com/secure-cake/rapid-endpoint-investigations/blob/main/rtw-script-import-execl-rev3.ps1)<br />
-[rtw-script-excel-exe-rev-1](https://github.com/secure-cake/rapid-endpoint-investigations/blob/main/rtw-script-excel-exe-rev-1)
+[rtw-script-excel-exe-rev2](https://github.com/secure-cake/rapid-endpoint-investigations/blob/main/rtw-script-excel-exe-rev2)
 
 ### NOTE: 
 "Import-Excel" version requires "Install-Module ImportExcel" be run once on your Analyst System. 

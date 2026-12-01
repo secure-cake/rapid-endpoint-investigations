@@ -99,7 +99,7 @@ function Merge-FilesToWorkbook {
     #Performs EVTX and Hayabusa Summary EVTX processing...rolled up into Excel
     Invoke-Kape -msource $triage_data_directory\$_\uploads\auto\C%3A -mdest $kape_destination_directory\$_ -Module hayabusa_OfflineEventLogs -mvars csv
     #Creates prioritized EVTX triage output, replaces EVTX triage analysis KAPE module, parsing EVTXeCMD output instead (faster/more efficient)
-    get-content $kape_destination_directory\$_'-evtx'\EventLogs\*EvtxECmd_Output.csv | ConvertFrom-Csv | Where-Object {($_.TimeCreated -gt $Startdate) -and ($_.EventID -in $includedevents)} | Export-Csv $kape_destination_directory\$_\EventLogs\$csvf
+    import-csv $kape_destination_directory\$_'-evtx'\EventLogs\*EvtxECmd_Output.csv | Where-Object {$_.TimeCreated -and ($Startdate -lt $_.TimeCreated) -and ($_.EventID -in $includedevents)} | Export-Csv $kape_destination_directory\$_\EventLogs\$csvf
     #Performs $MFT file listing analysis for C-D-E-F drives, output to mft-filelisting sub-directory...not rolled up into Excel. Edit "triage_file_extensions" variable above to customize output.   
     Invoke-Kape -msource $triage_data_directory\$_\uploads\ntfs\%5C%5C.%5CC%3A -mdest "$kape_destination_directory\$_-c-drive-mft-filelisting" -Module 'MFTECmd_$MFT_FileListing' -mvars csv
     get-content "$kape_destination_directory\$_-c-drive-mft-filelisting\FileSystem\*FileListing.csv" | ConvertFrom-Csv | Where-Object {($_.Extension -in $triage_file_extensions)} | Export-Csv $kape_destination_directory\$_'-c-drive-mft_filelisting_executable_files.csv'
